@@ -1,0 +1,17 @@
+1	Basic Electrical Engineering	1	Ohm's Law	V = I * R	Voltage across a conductor is directly proportional to current and resistance at constant temperature.
+2	Basic Electrical Engineering	1	Electrical Power Formula	P = V * I = I^2 * R = V^2 / R	Electric power is the rate of electrical energy transfer in a circuit (measured in Watts).
+3	Basic Electrical Engineering	2	Kirchhoff's Current Law (KCL) & Voltage Law (KVL)	Sum(I_in) = Sum(I_out)  |  Sum(V_loop) = 0	KCL: algebraic sum of currents at a node is zero. KVL: algebraic sum of voltages in a closed loop is zero.
+4	Basic Electrical Engineering	2	Electrical Energy	E = P * t = V * I * t	Total electrical energy consumed over time t (in Joules or kWh).
+5	C Programming	1	Arithmetic Operators	+ (Add), - (Sub), * (Mul), / (Div), % (Modulus)	Standard binary operators for numeric calculations; % returns integer division remainder.
+6	C Programming	2	Loop Syntax (for, while, do-while)	for(init; cond; upd) { }  |  while(cond) { }  |  do { } while(cond);	Control structures to repeat a block of code while a condition remains true.
+7	C Programming	3	Array Declaration & Indexing	type arr[N];  /* valid indices: 0 to N-1 */	Stores N elements of the same data type in contiguous memory locations.
+8	C Programming	4	Pointer Basics	int *p = &x;  /* & gets address, * dereferences value */	A pointer variable stores the memory address of another variable.
+9	Physics	1	Newton's Second Law of Motion	F = m * a	Net force acting on an object equals its mass multiplied by its acceleration.
+10	Physics	1	Equations of Motion (Constant Acceleration)	v = u + a*t  |  s = u*t + 0.5*a*t^2  |  v^2 = u^2 + 2*a*s	Relates initial velocity (u), final velocity (v), acceleration (a), time (t), and displacement (s).
+11	Physics	2	Work-Energy Theorem	W_net = Delta KE = 0.5 * m * v^2 - 0.5 * m * u^2	Net work done by all forces acting on a body equals the change in its kinetic energy.
+12	Physics	3	Wave Equation	v = f * lambda  |  y(x,t) = A * sin(k*x - w*t)	Wave speed equals frequency times wavelength; sinusoidal form describes displacement in space and time.
+13	Engineering Mathematics - 1	1	Power Rule of Differentiation	d/dx(x^n) = n * x^(n-1)	Multiply the power by the coefficient and reduce the exponent by one.
+14	Engineering Mathematics - 1	1	Product Rule of Differentiation	d/dx(u * v) = u * (dv/dx) + v * (du/dx)	Derivative of a product equals first function times derivative of second plus second times derivative of first.
+15	Engineering Mathematics - 1	2	Basic Integration Formulas	Integral(x^n dx) = x^(n+1)/(n+1) + C  (n != -1)  |  Integral(1/x dx) = ln|x| + C	Antiderivative rules for power functions and reciprocals with integration constant C.
+16	Engineering Mathematics - 1	3	Standard Limits	lim(x->0) sin(x)/x = 1  |  lim(x->0) (1 + x)^(1/x) = e	Fundamental trigonometric and exponential limits used in calculus derivations.
+17	Engineering Mathematics - 1	4	Matrix Determinant (2x2) & Inverse	det(A) = a*d - b*c  |  A^(-1) = (1/det(A)) * [d, -b; -c, a]	A 2x2 matrix is invertible if and only if its determinant is non-zero.

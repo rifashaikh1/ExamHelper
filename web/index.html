@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamHelper — Smart Exam Formula &amp; Notes Finder</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">E</div>
+        <div>
+          <h1>ExamHelper</h1>
+          <p>Formula &amp; Notes Finder</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="search" type="button">
+          <span class="nav-dot"></span>
+          Formula Search
+        </button>
+        <button class="nav-item" data-view="subjects" type="button">
+          <span class="nav-dot"></span>
+          All Subjects
+        </button>
+        <button class="nav-item" data-view="notes" type="button">
+          <span class="nav-dot"></span>
+          Revision Notes
+        </button>
+        <button class="nav-item" data-view="revision" type="button">
+          <span class="nav-dot"></span>
+          <span class="nav-label">Last Minute Revision</span>
+          <span class="nav-badge hidden" id="revision-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="add" type="button">
+          <span class="nav-dot"></span>
+          Add Content
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          Switch to Dark Mode
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Formula Search</h2>
+          <p id="view-subtitle" class="muted">
+            Search exam formulas by keyword, subject, and unit.
+          </p>
+        </div>
+        <div class="topbar-stats">
+          <div class="stat-chip">
+            <span id="stat-formulas">0</span>
+            <small>Formulas</small>
+          </div>
+          <div class="stat-chip">
+            <span id="stat-notes">0</span>
+            <small>Notes</small>
+          </div>
+          <button class="btn btn-primary" id="quick-add-btn" type="button">+ Add Entry</button>
+        </div>
+      </header>
+
+      <!-- View: Formula Search (Primary) -->
+      <section id="view-search" class="view active">
+        <div class="search-panel">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="formula-keyword"
+              type="text"
+              placeholder="Search formulas (e.g., Differentiation, Ohm's Law, Pointer, Wave)…"
+              autocomplete="off"
+            />
+            <button id="clear-formula-search" class="clear-btn hidden" type="button" aria-label="Clear search">✕</button>
+          </div>
+
+          <div class="filter-row">
+            <div class="chip-group" id="formula-subject-chips"></div>
+            <select id="formula-unit-select" class="select" aria-label="Filter by unit">
+              <option value="0">All Units</option>
+              <option value="1">Unit 1</option>
+              <option value="2">Unit 2</option>
+              <option value="3">Unit 3</option>
+              <option value="4">Unit 4</option>
+              <option value="5">Unit 5</option>
+              <option value="6">Unit 6</option>
+              <option value="7">Unit 7</option>
+              <option value="8">Unit 8</option>
+              <option value="9">Unit 9</option>
+              <option value="10">Unit 10</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <span id="formula-count-label" class="muted">Showing formulas…</span>
+        </div>
+
+        <div id="formula-results" class="card-grid"></div>
+
+        <div id="related-section" class="related-section hidden">
+          <div class="section-divider">
+            <span>Related Formulas</span>
+          </div>
+          <div id="related-results" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- View: All Subjects -->
+      <section id="view-subjects" class="view">
+        <div id="subjects-grid" class="subjects-grid"></div>
+      </section>
+
+      <!-- View: Revision Notes -->
+      <section id="view-notes" class="view">
+        <div class="search-panel">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="note-keyword"
+              type="text"
+              placeholder="Filter notes by topic, definition, or keyword…"
+              autocomplete="off"
+            />
+            <button id="clear-note-search" class="clear-btn hidden" type="button" aria-label="Clear note search">✕</button>
+          </div>
+
+          <div class="filter-row">
+            <div class="chip-group" id="note-subject-chips"></div>
+            <select id="note-unit-select" class="select" aria-label="Filter notes by unit">
+              <option value="0">All Units</option>
+              <option value="1">Unit 1</option>
+              <option value="2">Unit 2</option>
+              <option value="3">Unit 3</option>
+              <option value="4">Unit 4</option>
+              <option value="5">Unit 5</option>
+              <option value="6">Unit 6</option>
+              <option value="7">Unit 7</option>
+              <option value="8">Unit 8</option>
+              <option value="9">Unit 9</option>
+              <option value="10">Unit 10</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-header">
+          <span id="note-count-label" class="muted">Showing notes…</span>
+        </div>
+
+        <div id="note-results" class="card-grid notes-grid"></div>
+      </section>
+
+      <!-- View: Last Minute Revision (Bookmarks) -->
+      <section id="view-revision" class="view">
+        <div class="results-header revision-toolbar">
+          <span id="revision-count-label" class="muted">0 bookmarked items</span>
+          <button id="clear-bookmarks-btn" class="btn btn-ghost hidden" type="button">Clear All</button>
+        </div>
+
+        <div id="revision-formulas-section" class="hidden">
+          <div class="section-divider">
+            <span>Bookmarked Formulas</span>
+          </div>
+          <div id="revision-formulas-grid" class="card-grid"></div>
+        </div>
+
+        <div id="revision-notes-section" class="related-section hidden">
+          <div class="section-divider">
+            <span>Bookmarked Notes</span>
+          </div>
+          <div id="revision-notes-grid" class="card-grid notes-grid"></div>
+        </div>
+
+        <div id="revision-empty" class="empty-state">
+          <strong>No bookmarked items yet</strong>
+          Click the bookmark button on any formula or note card to save it here for quick last-minute revision.
+        </div>
+      </section>
+
+      <!-- View: Add Content -->
+      <section id="view-add" class="view">
+        <div class="form-card">
+          <div class="segmented" role="tablist" aria-label="Entry category">
+            <button type="button" class="seg-btn active" data-cat="Formula">Formula</button>
+            <button type="button" class="seg-btn" data-cat="Definition">Definition</button>
+            <button type="button" class="seg-btn" data-cat="Summary">Summary</button>
+          </div>
+
+          <form id="add-form" novalidate>
+            <input type="hidden" id="entry-category" value="Formula" />
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="entry-subject">Subject</label>
+                <select id="entry-subject" class="select full" required></select>
+              </div>
+              <div class="field">
+                <label for="entry-unit">Unit Number</label>
+                <input id="entry-unit" type="number" min="1" max="10" value="1" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="entry-topic">Topic / Formula Name</label>
+              <input id="entry-topic" type="text" maxlength="95" placeholder="e.g., Capacitive Reactance" required />
+            </div>
+
+            <div class="field" id="expression-field">
+              <label for="entry-expression">Mathematical Expression</label>
+              <input
+                id="entry-expression"
+                type="text"
+                maxlength="195"
+                class="mono-input"
+                placeholder="e.g., Xc = 1 / (2 * pi * f * C)"
+              />
+            </div>
+
+            <div class="field">
+              <label id="content-label" for="entry-content">Short Explanation</label>
+              <textarea
+                id="entry-content"
+                rows="4"
+                maxlength="295"
+                placeholder="Write a concise exam-ready explanation…"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn-ghost">Reset</button>
+              <button type="submit" class="btn btn-primary">Save to Repository</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

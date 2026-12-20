@@ -1,0 +1,12 @@
+1	Basic Electrical Engineering	1	Ohmic vs Non-Ohmic Conductors	Definition	Ohmic conductors obey Ohm's law with a linear V-I graph (e.g., copper). Non-ohmic devices have nonlinear V-I curves (e.g., diodes).
+2	Basic Electrical Engineering	2	Kirchhoff's Laws Quick Summary	Summary	KCL is based on conservation of charge at a junction. KVL is based on conservation of energy around any closed circuit loop.
+3	C Programming	1	Operator Precedence Note	Summary	Arithmetic precedence order: *, /, % are evaluated before + and -. Use parentheses to make complex expressions clear.
+4	C Programming	3	Array Concepts	Definition	An array name acts as a constant pointer to its first element (&arr[0]). Always check bounds (0 to N-1) to avoid undefined behavior.
+5	C Programming	4	Pointer Basics & Null Pointers	Summary	Always initialize pointers before dereferencing. Set unused pointers to NULL to prevent dangling pointer bugs.
+6	Physics	1	Newton's Three Laws	Summary	1st Law: Inertia. 2nd Law: F = m*a. 3rd Law: Every action has an equal and opposite reaction on different bodies.
+7	Physics	2	Conservative Forces & Energy	Definition	A force is conservative if work done is path-independent (e.g., gravity). Total mechanical energy (KE + PE) stays constant.
+8	Physics	3	Transverse vs Longitudinal Waves	Definition	In transverse waves particles vibrate perpendicular to propagation (light). In longitudinal waves they vibrate parallel (sound).
+9	Engineering Mathematics - 1	1	Differentiation & Continuity	Summary	Every differentiable function is continuous, but a continuous function is not necessarily differentiable (e.g., |x| at x = 0).
+10	Engineering Mathematics - 1	2	Definite vs Indefinite Integral	Definition	Indefinite integrals represent a family of functions (+ C). Definite integrals compute signed area between limits [a, b].
+11	Engineering Mathematics - 1	4	Matrices & Rank Summary	Summary	The rank of a matrix is the maximum number of linearly independent rows or columns. Singular matrices have determinant 0.
+12	C Programming	1	array	Definition	an array is a fixed size sequential collection of data of the same type.
